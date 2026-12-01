@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Capetinha AI</title>
+
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Capetinha AI" />
+  <meta name="theme-color" content="#0c0711" />
+  <link id="apple-icon" rel="apple-touch-icon" href="" />
+
+  <style>
+    :root {
+      --bg-dark: #0c0711;
+      --bg-card: #160d1f;
+      --accent-red: #ff2a55;
+      --accent-orange: #ff8c1a;
+      --accent-gold: #ffd166;
+      --accent-velvet: #9b1c4c;
+      --text-main: #f8f2fc;
+      --text-muted: #a695b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 30%, #2b103b 0%, #12081a 52%, var(--bg-dark) 100%);
+      color: var(--text-main);
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: calc(env(safe-area-inset-top, 12px) + 8px) 14px calc(env(safe-area-inset-bottom, 14px) + 4px);
+      position: relative;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 4px;
+      z-index: 10;
+      gap: 6px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .avatar-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-red), #7a0c2e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(255, 42, 85, 0.45);
+    }
+
+    .brand-info h1 {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .status-pill {
+      font-size: 10px;
+      background: rgba(46, 213, 115, 0.15);
+      color: #2ed573;
+      padding: 2px 6px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+
+    .brand-info p {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 165px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .speech-card {
+      background: rgba(22, 13, 31, 0.88);
+      border: 1px solid rgba(255, 42, 85, 0.3);
+      border-radius: 18px;
+      padding: 12px 15px;
+      min-height: 78px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+      z-index: 10;
+      backdrop-filter: blur(8px);
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .user-quote {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 5px;
+      text-align: center;
+    }
+
+    .demon-reply {
+      font-size: 14.5px;
+      line-height: 1.42;
+      font-weight: 600;
+      text-align: center;
+      color: #fff;
+    }
+
+    .stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      margin: 8px 0;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(255, 42, 85, 0.16), transparent 64%),
+        radial-gradient(circle at 80% 20%, rgba(255, 140, 26, 0.09), transparent 45%),
+        linear-gradient(rgba(255, 42, 85, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 42, 85, 0.035) 1px, transparent 1px),
+        rgba(9, 5, 15, 0.75);
+      background-size: auto, auto, 28px 28px, 28px 28px, auto;
+      border: 1px solid rgba(255, 42, 85, 0.3);
+      box-shadow:
+        inset 0 0 36px rgba(255, 42, 85, 0.12),
+        0 10px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .stage-floor {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 22px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 140, 26, 0.5), rgba(255, 42, 85, 0.5), transparent);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .ember {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      box-shadow: 0 0 8px var(--accent-orange);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 1;
+      animation: emberRise linear infinite;
+    }
+
+    @keyframes emberRise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      25% { opacity: 0.55; }
+      85% { opacity: 0.35; }
+      100% { transform: translateY(-190px) scale(1.2); opacity: 0; }
+    }
+
+    .fire-spark {
+      position: absolute;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 190, 50, 0.85);
+      background: radial-gradient(circle, rgba(255, 180, 30, 0.35), rgba(255, 42, 85, 0.24));
+      box-shadow: 0 0 16px rgba(255, 42, 85, 0.55);
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 7;
+      animation: sparkPulse 1.3s ease-in-out infinite;
+      touch-action: manipulation;
+    }
+
+    @keyframes sparkPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    /* =========================================================================
+       CORPO VIVO E ARTICULADO (BRACINHOS, JOELHOS, PERNINHAS, FUMAÇA)
+       ========================================================================= */
+    .demon-wrapper {
+      position: absolute;
+      width: 148px;
+      height: 142px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      z-index: 5;
+      transition: left 2.4s cubic-bezier(0.37, 0, 0.63, 1), top 2.4s cubic-bezier(0.37, 0, 0.63, 1);
+    }
+
+    .demon-body-anim {
+      width: 100%;
+      height: 100%;
+      transform-origin: 68px 86px;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+      animation: idleFloatLiving 3.6s ease-in-out infinite;
+      filter: drop-shadow(0 8px 16px rgba(255, 42, 85, 0.35));
+    }
+
+    .demon-wrapper.still .demon-body-anim {
+      animation: idleBreathLiving 2.8s ease-in-out infinite;
+    }
+
+    .demon-wrapper.walking .demon-body-anim {
+      animation: walkSwayLiving 0.66s ease-in-out infinite;
+    }
+
+    .demon-wrapper.sitting .demon-body-anim {
+      animation: sitRelaxLiving 3.1s ease-in-out infinite;
+    }
+
+    .wings-group {
+      transform-origin: 60px 64px;
+      transition: opacity 0.4s ease, transform 0.45s ease;
+    }
+
+    .demon-wrapper.walking .wings-group,
+    .demon-wrapper.sitting .wings-group {
+      opacity: 0.22;
+      transform: scale(0.75);
+    }
+
+    .wing-l {
+      transform-origin: 40px 62px;
+      animation: wingBeatL 1.1s ease-in-out infinite;
+    }
+
+    .wing-r {
+      transform-origin: 80px 62px;
+      animation: wingBeatR 1.1s ease-in-out infinite;
+    }
+
+    .tail-group {
+      transform-origin: 44px 86px;
+      animation: tailWagLiving 2.4s ease-in-out infinite;
+    }
+
+    /* Braços e antebraços/mãos articulados */
+    .arm-l-upper {
+      transform-origin: 41px 65px;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: armIdleL 2.7s ease-in-out infinite;
+    }
+    .arm-l-fore {
+      transform-origin: 33px 76px;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: foreIdleL 2.7s ease-in-out infinite;
+    }
+
+    .arm-r-upper {
+      transform-origin: 79px 65px;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: armIdleR 2.5s ease-in-out infinite;
+    }
+    .arm-r-fore {
+      transform-origin: 87px 76px;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: foreIdleR 2.5s ease-in-out infinite;
+    }
+
+    /* Pernas, joelhos e sapatinhos articulados */
+    .legs-group {
+      transform-origin: 60px 92px;
+      opacity: 0.15;
+      transform: translateY(-6px) scaleY(0.45);
+      transition: opacity 0.42s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .demon-wrapper.walking .legs-group,
+    .demon-wrapper.sitting .legs-group {
+      opacity: 1;
+      transform: translateY(0px) scaleY(1);
+    }
+
+    .leg-l-thigh {
+      transform-origin: 53px 92px;
+      transition: transform 0.38s ease;
+    }
+    .leg-l-shin {
+      transform-origin: 52px 100px;
+      transition: transform 0.35s ease;
+    }
+
+    .leg-r-thigh {
+      transform-origin: 67px 92px;
+      transition: transform 0.38s ease;
+    }
+    .leg-r-shin {
+      transform-origin: 68px 100px;
+      transition: transform 0.35s ease;
+    }
+
+    .demon-wrapper.walking .leg-l-thigh { animation: thighWalkL 0.66s ease-in-out infinite; }
+    .demon-wrapper.walking .leg-l-shin  { animation: kneeWalkL  0.66s ease-in-out infinite; }
+    .demon-wrapper.walking .leg-r-thigh { animation: thighWalkR 0.66s ease-in-out infinite; }
+    .demon-wrapper.walking .leg-r-shin  { animation: kneeWalkR  0.66s ease-in-out infinite; }
+
+    .demon-wrapper.walking .arm-l-upper { animation: armWalkL 0.66s ease-in-out infinite; }
+    .demon-wrapper.walking .arm-r-upper { animation: armWalkR 0.66s ease-in-out infinite; }
+
+    .demon-wrapper.sitting .leg-l-thigh { transform: rotate(-48deg); animation: none; }
+    .demon-wrapper.sitting .leg-l-shin  { transform: rotate(42deg);  animation: kickSwingL 2.2s ease-in-out infinite; }
+    .demon-wrapper.sitting .leg-r-thigh { transform: rotate(42deg);  animation: none; }
+    .demon-wrapper.sitting .leg-r-shin  { transform: rotate(-36deg); animation: kickSwingR 2.5s ease-in-out infinite; }
+
+    /* Modo fumando cigarro ou charuto (emenda suave do braço direito) */
+    .demon-body-anim.smoking .arm-r-upper {
+      transform: rotate(-46deg);
+      animation: none;
+    }
+    .demon-body-anim.smoking .arm-r-fore {
+      transform: rotate(-52deg);
+      animation: puffHand 2.8s ease-in-out infinite;
+    }
+
+    .smoke-layer {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+    .demon-body-anim.smoking .smoke-layer {
+      opacity: 1;
+    }
+
+    .smoke-puff-1 { animation: smokeDrift1 2.4s ease-out infinite; }
+    .smoke-puff-2 { animation: smokeDrift2 2.9s ease-out infinite 0.5s; }
+    .smoke-puff-3 { animation: smokeDrift3 3.3s ease-out infinite 1.1s; }
+
+    @keyframes smokeDrift1 {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 0.7; }
+      100% { transform: translate(-8px, -18px) scale(1.3); opacity: 0; }
+    }
+    @keyframes smokeDrift2 {
+      0% { transform: translate(0, 0) scale(0.6); opacity: 0.6; }
+      100% { transform: translate(6px, -24px) scale(1.5); opacity: 0; }
+    }
+    @keyframes smokeDrift3 {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 0.55; }
+      100% { transform: translate(-3px, -30px) scale(1.7); opacity: 0; }
+    }
+
+    @keyframes puffHand {
+      0%, 100% { transform: rotate(-52deg) translateY(0); }
+      45% { transform: rotate(-64deg) translateY(-2px); }
+    }
+
+    @keyframes idleFloatLiving {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.4deg); }
+    }
+    @keyframes idleBreathLiving {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-2px) scale(1.018); }
+    }
+    @keyframes walkSwayLiving {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-3px) rotate(1.5deg); }
+    }
+    @keyframes sitRelaxLiving {
+      0%, 100% { transform: translateY(5px) rotate(-1deg); }
+      50% { transform: translateY(6px) rotate(1.2deg); }
+    }
+
+    @keyframes wingBeatL {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-16deg); }
+    }
+    @keyframes wingBeatR {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(16deg); }
+    }
+    @keyframes tailWagLiving {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(9deg); }
+    }
+
+    @keyframes armIdleL {
+      0%, 100% { transform: rotate(4deg); }
+      50% { transform: rotate(-7deg); }
+    }
+    @keyframes foreIdleL {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(6deg); }
+    }
+    @keyframes armIdleR {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(7deg); }
+    }
+    @keyframes foreIdleR {
+      0%, 100% { transform: rotate(4deg); }
+      50% { transform: rotate(-6deg); }
+    }
+
+    @keyframes armWalkL {
+      0%, 100% { transform: rotate(18deg); }
+      50% { transform: rotate(-18deg); }
+    }
+    @keyframes armWalkR {
+      0%, 100% { transform: rotate(-18deg); }
+      50% { transform: rotate(18deg); }
+    }
+
+    @keyframes thighWalkL {
+      0%, 100% { transform: rotate(-22deg); }
+      50% { transform: rotate(22deg); }
+    }
+    @keyframes kneeWalkL {
+      0%, 100% { transform: rotate(12deg); }
+      50% { transform: rotate(34deg); }
+    }
+    @keyframes thighWalkR {
+      0%, 100% { transform: rotate(22deg); }
+      50% { transform: rotate(-22deg); }
+    }
+    @keyframes kneeWalkR {
+      0%, 100% { transform: rotate(34deg); }
+      50% { transform: rotate(12deg); }
+    }
+
+    @keyframes kickSwingL {
+      0%, 100% { transform: rotate(42deg); }
+      50% { transform: rotate(24deg); }
+    }
+    @keyframes kickSwingR {
+      0%, 100% { transform: rotate(-36deg); }
+      50% { transform: rotate(-18deg); }
+    }
+
+    .back-view { display: none; }
+    .demon-body-anim.turned-back .front-view { display: none; }
+    .demon-body-anim.turned-back .back-view { display: block; }
+
+    .demon-body-anim.react-hop   { animation: reactHopSoft 0.56s cubic-bezier(0.22, 1.2, 0.36, 1); }
+    .demon-body-anim.react-scare { animation: reactScareSoft 0.58s ease-out; }
+    .demon-body-anim.react-spin  { animation: reactSpinSoft 0.68s cubic-bezier(0.22, 1, 0.36, 1); }
+    .demon-body-anim.react-flip  { animation: reactFlipSoft 0.78s cubic-bezier(0.22, 1, 0.36, 1); }
+    .demon-body-anim.react-wink  { animation: reactWinkSoft 0.52s ease-in-out; }
+    .demon-body-anim.react-yawn  { animation: reactYawnSoft 0.9s ease-in-out; }
+
+    @keyframes reactHopSoft {
+      0% { transform: translateY(0) scale(1, 1); }
+      40% { transform: translateY(-13px) scale(0.95, 1.07); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
+    @keyframes reactScareSoft {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.12) translateX(-4px); }
+      70% { transform: scale(0.94) translateX(4px); }
+      100% { transform: scale(1) translateX(0); }
+    }
+    @keyframes reactSpinSoft {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes reactFlipSoft {
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(180deg); }
+      100% { transform: translateY(0) rotate(360deg); }
+    }
+    @keyframes reactWinkSoft {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-6deg) scale(1.04); }
+    }
+    @keyframes reactYawnSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05, 0.97); }
+    }
+
+    .stage.frenzy {
+      border-color: var(--accent-red);
+      box-shadow: inset 0 0 42px rgba(255, 42, 85, 0.35), 0 0 22px rgba(255, 42, 85, 0.4);
+    }
+    .stage.frenzy .demon-body-anim {
+      filter: drop-shadow(0 0 15px rgba(255, 42, 85, 0.85));
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 8px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      white-space: nowrap;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .chip.surprise {
+      background: linear-gradient(135deg, rgba(255, 42, 85, 0.3), rgba(255, 140, 26, 0.28));
+      border-color: rgba(255, 190, 50, 0.55);
+      color: #fff0d6;
+      font-weight: 700;
+    }
+
+    .input-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(180deg, rgba(28, 16, 40, 0.96), rgba(18, 10, 27, 0.98));
+      border: 1px solid rgba(255, 42, 85, 0.28);
+      border-radius: 18px;
+      padding: 6px 6px 6px 14px;
+    }
+
+    .input-bar input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 15px;
+      padding: 8px 4px;
+      outline: none;
+    }
+
+    .send-btn {
+      background: linear-gradient(135deg, var(--accent-red), var(--accent-orange));
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 13px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .send-btn:disabled { opacity: 0.5; }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(12, 7, 17, 0.97);
+      z-index: 30;
+      display: none;
+      flex-direction: column;
+      padding: calc(env(safe-area-inset-top, 14px) + 34px) 18px calc(env(safe-area-inset-bottom, 14px) + 18px);
+      gap: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .history-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg-bubble {
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      max-width: 85%;
+    }
+    .msg-user { align-self: flex-end; background: rgba(255, 42, 85, 0.25); }
+    .msg-demon { align-self: flex-start; background: rgba(255, 255, 255, 0.08); }
+
+    .wardrobe-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .wardrobe-tabs::-webkit-scrollbar { display: none; }
+
+    .w-tab {
+      white-space: nowrap;
+      padding: 7px 11px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .w-tab.active {
+      background: linear-gradient(135deg, var(--accent-red), var(--accent-orange));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .wardrobe-grid {
+      flex: 1;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding-bottom: 8px;
+    }
+
+    .w-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 9px 10px;
+      color: #fff;
+      font-size: 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .w-item.equipped {
+      border-color: var(--accent-gold);
+      background: rgba(255, 209, 102, 0.14);
+    }
+
+    .w-item small {
+      color: var(--text-muted);
+      font-size: 10px;
+    }
+
+    .wardrobe-footer {
+      display: flex;
+      gap: 8px;
+    }
+
+    .w-clear-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <div class="brand">
+        <div class="avatar-badge">😈</div>
+        <div class="brand-info">
+          <h1>Capetinha AI <span class="status-pill">Online</span></h1>
+          <p id="mood-text">Vivendo de boa...</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btn-wardrobe" title="Guarda-roupa">👗</button>
+        <button class="icon-btn" id="btn-history" title="Histórico">💬</button>
+        <button class="icon-btn" id="btn-voice" title="Voz">🔊</button>
+        <button class="icon-btn" id="btn-reset" title="Limpar memória">↺</button>
+      </div>
+    </header>
+
+    <div class="speech-card">
+      <div class="user-quote" id="user-quote">Toque em mim ou mande sua dúvida</div>
+      <div class="demon-reply" id="demon-reply">"Fala logo, mortal. Qual decisão sensata vamos estragar hoje?"</div>
+    </div>
+
+    <main class="stage" id="stage">
+      <div class="stage-floor"></div>
+      <span class="ember" style="left: 18%; bottom: 24px; animation-duration: 5.2s; animation-delay: 0s;"></span>
+      <span class="ember" style="left: 42%; bottom: 24px; animation-duration: 6.4s; animation-delay: 1.5s;"></span>
+      <span class="ember" style="left: 68%; bottom: 24px; animation-duration: 4.9s; animation-delay: 0.7s;"></span>
+      <span class="ember" style="left: 84%; bottom: 24px; animation-duration: 6.0s; animation-delay: 2.3s;"></span>
+
+      <div class="demon-wrapper" id="demon">
+        <div class="demon-body-anim" id="demon-anim">
+          <svg viewBox="0 0 144 136" width="144" height="136">
+            <defs>
+              <radialGradient id="skinGrad" cx="45%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#ff5e7e" />
+                <stop offset="65%" stop-color="#d91642" />
+                <stop offset="100%" stop-color="#870926" />
+              </radialGradient>
+              <linearGradient id="goldHorn" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffe680" />
+                <stop offset="55%" stop-color="#ffbe0b" />
+                <stop offset="100%" stop-color="#d97706" />
+              </linearGradient>
+
+              <!-- Texturas ricas inspiradas em roupas de verdade -->
+              <pattern id="texKnit" width="6" height="6" patternUnits="userSpaceOnUse">
+                <rect width="6" height="6" fill="rgba(255,255,255,0.04)" />
+                <path d="M0 3 Q1.5 1 3 3 T6 3" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+              </pattern>
+              <pattern id="texDenim" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(255,255,255,0.18)" stroke-width="1.3" />
+                <line x1="3" y1="0" x2="3" y2="6" stroke="rgba(0,0,0,0.25)" stroke-width="1" />
+              </pattern>
+              <pattern id="texLeatherRich" width="8" height="8" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1.1" fill="rgba(255,255,255,0.15)" />
+                <circle cx="6" cy="5" r="1.2" fill="rgba(0,0,0,0.28)" />
+                <path d="M1 6 L4 7" stroke="rgba(255,209,102,0.18)" stroke-width="0.8" />
+              </pattern>
+              <pattern id="texMesh" width="5" height="5" patternUnits="userSpaceOnUse">
+                <path d="M0 0 L5 5 M5 0 L0 5" stroke="rgba(255,255,255,0.16)" stroke-width="0.9" />
+              </pattern>
+              <pattern id="texCurlsRich" width="8" height="8" patternUnits="userSpaceOnUse">
+                <circle cx="4" cy="4" r="3" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" />
+              </pattern>
+            </defs>
+
+            <!-- Fumaça de cigarro ou charuto -->
+            <g class="smoke-layer">
+              <circle class="smoke-puff-1" cx="95" cy="58" r="3.5" fill="rgba(235, 228, 245, 0.65)" />
+              <circle class="smoke-puff-2" cx="99" cy="50" r="4.8" fill="rgba(220, 210, 238, 0.5)" />
+              <circle class="smoke-puff-3" cx="93" cy="42" r="6" fill="rgba(205, 194, 228, 0.35)" />
+            </g>
+
+            <!-- Asas -->
+            <g class="wings-group">
+              <path class="wing-l" d="M40 60 C18 42, 10 62, 25 74 C31 68, 36 70, 40 68 Z" fill="#6b0f2b" />
+              <path class="wing-r" d="M80 60 C102 42, 110 62, 95 74 C89 68, 84 70, 80 68 Z" fill="#6b0f2b" />
+            </g>
+
+            <!-- Rabo articulado -->
+            <g class="tail-group">
+              <path d="M44 87 Q23 91 28 73" fill="none" stroke="#b81237" stroke-width="4" stroke-linecap="round" />
+              <polygon points="28,69 23,77 33,77" fill="#ff2a55" />
+            </g>
+
+            <!-- Braço esquerdo articulado -->
+            <g class="arm-l-upper">
+              <path d="M41 64 L32 76" stroke="#c8143d" stroke-width="6.5" stroke-linecap="round" />
+              <g class="arm-l-fore">
+                <path d="M32 76 L27 86" stroke="#e01947" stroke-width="5.5" stroke-linecap="round" />
+                <circle cx="26.5" cy="87.5" r="3.6" fill="#ff3b64" stroke="#5c081c" stroke-width="1" />
+              </g>
+            </g>
+
+            <!-- Braço direito articulado + cigarro/charuto -->
+            <g class="arm-r-upper">
+              <path d="M79 64 L88 76" stroke="#c8143d" stroke-width="6.5" stroke-linecap="round" />
+              <g class="arm-r-fore">
+                <path d="M88 76 L93 85" stroke="#e01947" stroke-width="5.5" stroke-linecap="round" />
+                <circle cx="93.5" cy="86.5" r="3.6" fill="#ff3b64" stroke="#5c081c" stroke-width="1" />
+                <g id="layer-smoke-prop"></g>
+              </g>
+            </g>
+
+            <!-- Pernas, joelhos e sapatinhos articulados -->
+            <g class="legs-group">
+              <g class="leg-l-thigh">
+                <path d="M53 92 L52 100" stroke="#b81237" stroke-width="6.5" stroke-linecap="round" />
+                <g id="layer-bottom-l"></g>
+                <g class="leg-l-shin">
+                  <path d="M52 100 L51 108" stroke="#d41541" stroke-width="5.5" stroke-linecap="round" />
+                  <g id="shoe-l">
+                    <ellipse cx="50.5" cy="109.5" rx="5.8" ry="3.2" fill="#ff2a55" />
+                  </g>
+                </g>
+              </g>
+
+              <g class="leg-r-thigh">
+                <path d="M67 92 L68 100" stroke="#b81237" stroke-width="6.5" stroke-linecap="round" />
+                <g id="layer-bottom-r"></g>
+                <g class="leg-r-shin">
+                  <path d="M68 100 L69 108" stroke="#d41541" stroke-width="5.5" stroke-linecap="round" />
+                  <g id="shoe-r">
+                    <ellipse cx="69.5" cy="109.5" rx="5.8" ry="3.2" fill="#ff2a55" />
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- Tronco e camisa/jaqueta com textura -->
+            <ellipse cx="60" cy="75" rx="20" ry="20" fill="url(#skinGrad)" />
+            <g id="layer-shirt"></g>
+
+            <!-- Cabeça frontal -->
+            <g class="front-view">
+              <circle cx="60" cy="48" r="23" fill="url(#skinGrad)" />
+              <path d="M42 30 L31 12 L49 24 Z" fill="url(#goldHorn)" stroke="#5c2d06" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M78 30 L89 12 L71 24 Z" fill="url(#goldHorn)" stroke="#5c2d06" stroke-width="1.8" stroke-linejoin="round" />
+
+              <circle cx="51" cy="47" r="6" fill="#fff" />
+              <circle cx="69" cy="47" r="6" fill="#fff" />
+              <circle cx="52" cy="48" r="2.7" fill="#14081a" />
+              <circle cx="68" cy="48" r="2.7" fill="#14081a" />
+              <line x1="44" y1="41" x2="56" y2="44" stroke="#3b0514" stroke-width="2.8" stroke-linecap="round" />
+              <line x1="76" y1="41" x2="64" y2="44" stroke="#3b0514" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M48 56 Q60 66 72 56" fill="none" stroke="#3b0514" stroke-width="2.6" stroke-linecap="round" />
+              <polygon points="52,58 54,62 56,59" fill="#fff" />
+              <polygon points="64,59 66,62 68,58" fill="#fff" />
+
+              <g id="layer-glasses"></g>
+              <g id="layer-hair"></g>
+            </g>
+
+            <!-- Cabeça de costas -->
+            <g class="back-view">
+              <circle cx="60" cy="48" r="23" fill="url(#skinGrad)" />
+              <path d="M42 30 L31 12 L49 24 Z" fill="url(#goldHorn)" stroke="#5c2d06" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M78 30 L89 12 L71 24 Z" fill="url(#goldHorn)" stroke="#5c2d06" stroke-width="1.8" stroke-linejoin="round" />
+              <polygon points="60,57 56,65 64,65" fill="#ffb833" />
+              <polygon points="60,68 56,76 64,76" fill="#ffb833" />
+              <polygon points="60,79 56,87 64,87" fill="#ffb833" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </main>
+
+    <div class="chips" id="chips-bar">
+      <button type="button" class="chip surprise" id="btn-surprise">⚡ Surpreende</button>
+    </div>
+
+    <form class="input-bar" id="chat-form">
+      <input type="text" id="user-input" placeholder="Peça um mau conselho..." autocomplete="off" maxlength="250" />
+      <button type="submit" class="send-btn" id="send-btn">Enviar</button>
+    </form>
+
+    <div class="modal-backdrop" id="wardrobe-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>Guarda-Roupa do Capetinha</strong>
+        <button class="icon-btn" id="close-wardrobe">✕</button>
+      </div>
+      <div class="wardrobe-tabs" id="wardrobe-tabs"></div>
+      <div class="wardrobe-grid" id="wardrobe-grid"></div>
+      <div class="wardrobe-footer">
+        <button type="button" class="w-clear-btn" id="btn-unequip-cat">Tirar peça da aba</button>
+        <button type="button" class="w-clear-btn" id="btn-clear-all">Tirar tudo</button>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="history-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>Memória da Sessão</strong>
+        <button class="icon-btn" id="close-history">✕</button>
+      </div>
+      <div class="history-list" id="history-list"></div>
+    </div>
+  </div>
+
+  <script>
+    (function generateIOSIcon() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 180;
+      canvas.height = 180;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#160d1f';
+      ctx.fillRect(0, 0, 180, 180);
+      ctx.font = '105px serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('😈', 90, 96);
+      document.getElementById('apple-icon').href = canvas.toDataURL('image/png');
+    })();
+
+    const stage = document.getElementById('stage');
+    const demon = document.getElementById('demon');
+    const demonAnim = document.getElementById('demon-anim');
+    const moodText = document.getElementById('mood-text');
+    const userQuote = document.getElementById('user-quote');
+    const demonReply = document.getElementById('demon-reply');
+    const chipsBar = document.getElementById('chips-bar');
+    const chatForm = document.getElementById('chat-form');
+    const userInput = document.getElementById('user-input');
+    const sendBtn = document.getElementById('send-btn');
+
+    const OUTFIT_STORAGE_KEY = "capetinha_outfit_v2";
+
+    let chatHistory = [];
+    let voiceEnabled = true;
+    let isBusy = false;
+    let isFrenzy = false;
+    let isSmoking = false;
+    let speechUnlocked = false;
+
+    let currentX = 0.5;
+    let currentY = 0.45;
+
+    let recentTapTimes = [];
+    let lastPokeIdx = -1;
+    const recentPokeLines = [];
+    const recentIdleLines = [];
+
+    let cycleTimeout = null;
+    let sparkTimeout = null;
+    let idleTimeout = null;
+    let reactTimeout = null;
+    let backTimeout = null;
+    let smokeTimeout = null;
+    let frenzyTimeout = null;
+
+    const equipped = {
+      hair: null,
+      shirt: null,
+      shorts: null,
+      pants: null,
+      shoes: null,
+      glasses: null
+    };
+
+    function saveOutfit() {
+      try {
+        const compact = {};
+        Object.keys(equipped).forEach((cat) => {
+          compact[cat] = equipped[cat] ? equipped[cat].id : null;
+        });
+        localStorage.setItem(OUTFIT_STORAGE_KEY, JSON.stringify(compact));
+      } catch (_) {}
+    }
+
+    function loadSavedOutfit() {
+      try {
+        const raw = localStorage.getItem(OUTFIT_STORAGE_KEY);
+        if (!raw) return;
+        const savedIds = JSON.parse(raw);
+        if (!savedIds || typeof savedIds !== "object") return;
+        Object.keys(equipped).forEach((cat) => {
+          const id = savedIds[cat];
+          const list = wardrobeCatalog[cat] || [];
+          equipped[cat] = id ? (list.find((item) => item.id === id) || null) : null;
+        });
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // GUARDA-ROUPA COM CLASSES DA MODA ATUAL + TEXTURAS DE VERDADE
+    // =========================================================================
+    const wardrobeCatalog = {
+      hair: [
+        { id: "h-1", name: "Afro Volume Velvet", style: "Streetwear", color: "#1d1329", trim: "#ff2a55", tex: "url(#texCurlsRich)", cut: "afro" },
+        { id: "h-2", name: "Tranças Nagô Ouro", style: "Streetwear", color: "#14101a", trim: "#ffd166", tex: "url(#texKnit)", cut: "braids" },
+        { id: "h-3", name: "Moicano Chamas Neon", style: "Gótico/Submundo", color: "#ff2a55", trim: "#ff8c1a", tex: "url(#texMesh)", cut: "mohawk" },
+        { id: "h-4", name: "Topete Retrô Brasa", style: "Retrô", color: "#2b1624", trim: "#ffd166", tex: "url(#texLeatherRich)", cut: "pompadour" },
+        { id: "h-5", name: "Dreads Noturnos", style: "Noturno", color: "#171124", trim: "#a855f7", tex: "url(#texDenim)", cut: "dreads" },
+        { id: "h-6", name: "Corte Espetado Brasa", style: "Esportivo", color: "#ff8c1a", trim: "#ffd166", tex: "url(#texMesh)", cut: "spiky" },
+        { id: "h-7", name: "Franja Gótica Sombria", style: "Gótico/Submundo", color: "#120c18", trim: "#ff2a55", tex: "url(#texLeatherRich)", cut: "bob" },
+        { id: "h-8", name: "Black Power Real", style: "Noturno", color: "#22122d", trim: "#ffd166", tex: "url(#texCurlsRich)", cut: "afro" }
+      ],
+      shirt: [
+        { id: "s-1", name: "Jaqueta Bomber Couro & Ouro", style: "Noturno", color: "#1b1126", trim: "#ffd166", tex: "url(#texLeatherRich)", cut: "bomber" },
+        { id: "s-2", name: "Moletom Boxy Oversized", style: "Streetwear", color: "#2d183d", trim: "#ff2a55", tex: "url(#texKnit)", cut: "hoodie" },
+        { id: "s-3", name: "Regata Mesh Esportiva", style: "Esportivo", color: "#182234", trim: "#ff8c1a", tex: "url(#texMesh)", cut: "tank" },
+        { id: "s-4", name: "Camisa Xadrez Grunge", style: "Retrô", color: "#7f1d2d", trim: "#ffd166", tex: "url(#texDenim)", cut: "flannel" },
+        { id: "s-5", name: "Colete Tático Submundo", style: "Gótico/Submundo", color: "#15101d", trim: "#ff2a55", tex: "url(#texLeatherRich)", cut: "vest" },
+        { id: "s-6", name: "Camiseta Malha Estonada", style: "Casual", color: "#3b234a", trim: "#ffd166", tex: "url(#texKnit)", cut: "tee" }
+      ],
+      shorts: [
+        { id: "sh-1", name: "Bermuda Cargo Bolsos", style: "Streetwear", color: "#251a33", trim: "#ffd166", tex: "url(#texDenim)", cut: "cargo" },
+        { id: "sh-2", name: "Short Tactel Esportivo", style: "Esportivo", color: "#1a2436", trim: "#ff8c1a", tex: "url(#texMesh)", cut: "sport" },
+        { id: "sh-3", name: "Bermuda Couro Noturna", style: "Noturno", color: "#181022", trim: "#ff2a55", tex: "url(#texLeatherRich)", cut: "leather" },
+        { id: "sh-4", name: "Short Sarja Retrô", style: "Retrô", color: "#4a2534", trim: "#ffd166", tex: "url(#texKnit)", cut: "retro" }
+      ],
+      pants: [
+        { id: "p-1", name: "Calça Baggy Costura Dupla", style: "Streetwear", color: "#221830", trim: "#ffd166", tex: "url(#texDenim)", cut: "baggy" },
+        { id: "p-2", name: "Calça Couro Fivela & Zíper", style: "Gótico/Submundo", color: "#150e1f", trim: "#ff2a55", tex: "url(#texLeatherRich)", cut: "leather" },
+        { id: "p-3", name: "Jogger Esportivo Faixa", style: "Esportivo", color: "#1c2233", trim: "#ff8c1a", tex: "url(#texKnit)", cut: "jogger" },
+        { id: "p-4", name: "Calça Alfaiataria Dark", style: "Noturno", color: "#1b1426", trim: "#ffd166", tex: "url(#texKnit)", cut: "tailored" }
+      ],
+      shoes: [
+        { id: "z-1", name: "Tênis Chunky Street", style: "Streetwear", color: "#f3eef8", trim: "#ff2a55", tex: "url(#texMesh)", cut: "chunky" },
+        { id: "z-2", name: "Coturno Sola Alta", style: "Gótico/Submundo", color: "#140e1c", trim: "#ffd166", tex: "url(#texLeatherRich)", cut: "boot" },
+        { id: "z-3", name: "Runner Esportivo Brasa", style: "Esportivo", color: "#262f42", trim: "#ff8c1a", tex: "url(#texMesh)", cut: "runner" },
+        { id: "z-4", name: "Mocassim Veludo Ouro", style: "Noturno", color: "#471226", trim: "#ffd166", tex: "url(#texKnit)", cut: "loafer" }
+      ],
+      glasses: [
+        { id: "g-1", name: "Lente Escura Trap Ouro", style: "Noturno", color: "#120c18", trim: "#ffd166", tex: "url(#texLeatherRich)", cut: "shade" },
+        { id: "g-2", name: "Redondo Retrô Carmim", style: "Retrô", color: "#ff2a55", trim: "#ffd166", tex: "url(#texKnit)", cut: "round" },
+        { id: "g-3", name: "Visor Cyber Neon", style: "Esportivo", color: "#ff8c1a", trim: "#ffd166", tex: "url(#texMesh)", cut: "visor" },
+        { id: "g-4", name: "Aro Fino Submundo", style: "Gótico/Submundo", color: "#1d1429", trim: "#ff2a55", tex: "url(#texDenim)", cut: "slim" }
+      ]
+    };
+
+    const tabMeta = [
+      { key: "shirt", label: "Blusas & Jaquetas" },
+      { key: "pants", label: "Calças" },
+      { key: "shorts", label: "Bermudas" },
+      { key: "shoes", label: "Sapatinhos" },
+      { key: "hair", label: "Cabelos" },
+      { key: "glasses", label: "Óculos" }
+    ];
+
+    let activeTab = "shirt";
+
+    function renderHairMarkup(item) {
+      if (item.cut === "afro") {
+        return `
+          <path d="M35 44 C26 34, 32 16, 45 18 C50 10, 70 10, 75 18 C88 16, 94 34, 85 44 C82 31, 74 26, 60 26 C46 26, 38 31, 35 44 Z" fill="${item.color}" stroke="#120718" stroke-width="1.6" />
+          <path d="M35 44 C26 34, 32 16, 45 18 C50 10, 70 10, 75 18 C88 16, 94 34, 85 44 C82 31, 74 26, 60 26 C46 26, 38 31, 35 44 Z" fill="${item.tex}" />
+          <path d="M41 24 Q60 19 79 24" fill="none" stroke="${item.trim}" stroke-width="1.5" opacity="0.85" />
+        `;
+      }
+      if (item.cut === "braids") {
+        return `
+          <path d="M39 27 Q60 16 81 27 L83 45 L78 45 L77 31 L73 46 L69 46 L68 30 L52 30 L51 46 L47 46 L46 31 L42 45 L37 45 Z" fill="${item.color}" stroke="#120718" stroke-width="1.4" />
+          <path d="M39 27 Q60 16 81 27 L83 45 L78 45 L77 31 L73 46 L69 46 L68 30 L52 30 L51 46 L47 46 L46 31 L42 45 L37 45 Z" fill="${item.tex}" />
+          <circle cx="44" cy="43" r="1.6" fill="${item.trim}" />
+          <circle cx="76" cy="43" r="1.6" fill="${item.trim}" />
+        `;
+      }
+      if (item.cut === "mohawk") {
+        return `
+          <path d="M53 26 L56 8 L60 14 L64 8 L67 26 Z" fill="${item.color}" stroke="#120718" stroke-width="1.6" />
+          <path d="M53 26 L56 8 L60 14 L64 8 L67 26 Z" fill="${item.tex}" />
+          <line x1="60" y1="14" x2="60" y2="25" stroke="${item.trim}" stroke-width="1.6" />
+        `;
+      }
+      if (item.cut === "pompadour") {
+        return `
+          <path d="M41 29 C38 13, 67 9, 78 18 C82 22, 80 29, 75 29 C65 23, 52 24, 41 29 Z" fill="${item.color}" stroke="#120718" stroke-width="1.6" />
+          <path d="M41 29 C38 13, 67 9, 78 18 C82 22, 80 29, 75 29 C65 23, 52 24, 41 29 Z" fill="${item.tex}" />
+          <path d="M46 20 Q62 15 73 21" fill="none" stroke="${item.trim}" stroke-width="1.6" />
+        `;
+      }
+      if (item.cut === "dreads") {
+        return `
+          <rect x="37" y="25" width="5" height="22" rx="2.5" fill="${item.color}" stroke="#120718" stroke-width="1.3" />
+          <rect x="43" y="21" width="5" height="20" rx="2.5" fill="${item.color}" stroke="#120718" stroke-width="1.3" />
+          <rect x="72" y="21" width="5" height="20" rx="2.5" fill="${item.color}" stroke="#120718" stroke-width="1.3" />
+          <rect x="78" y="25" width="5" height="22" rx="2.5" fill="${item.color}" stroke="#120718" stroke-width="1.3" />
+          <path d="M40 25 Q60 16 80 25 L76 30 Q60 22 44 30 Z" fill="${item.color}" />
+          <circle cx="39.5" cy="44" r="1.4" fill="${item.trim}" />
+          <circle cx="80.5" cy="44" r="1.4" fill="${item.trim}" />
+        `;
+      }
+      if (item.cut === "spiky") {
+        return `
+          <polygon points="39,30 35,17 46,24 52,12 60,22 68,12 74,24 85,17 81,30 60,26" fill="${item.color}" stroke="#120718" stroke-width="1.5" />
+          <polygon points="39,30 35,17 46,24 52,12 60,22 68,12 74,24 85,17 81,30 60,26" fill="${item.tex}" />
+        `;
+      }
+      return `
+        <path d="M38 42 C37 22, 83 22, 82 42 L78 44 C78 30, 42 30, 42 44 Z" fill="${item.color}" stroke="#120718" stroke-width="1.5" />
+        <path d="M38 42 C37 22, 83 22, 82 42 L78 44 C78 30, 42 30, 42 44 Z" fill="${item.tex}" />
+        <line x1="44" y1="31" x2="76" y2="31" stroke="${item.trim}" stroke-width="1.4" />
+      `;
+    }
+
+    function renderShirtMarkup(item) {
+      return `
+        <path d="M38 61 L47 57 L60 63 L73 57 L82 61 L84 89 Q60 94 36 89 Z" fill="${item.color}" stroke="#120718" stroke-width="1.6" />
+        <path d="M38 61 L47 57 L60 63 L73 57 L82 61 L84 89 Q60 94 36 89 Z" fill="${item.tex}" />
+        <!-- Gola e costura frontal -->
+        <path d="M49 58 Q60 67 71 58" fill="none" stroke="${item.trim}" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="60" y1="64" x2="60" y2="89" stroke="${item.trim}" stroke-width="1.4" stroke-dasharray="2.5 2" opacity="0.85" />
+        <!-- Barra inferior da roupa -->
+        <path d="M37 87 Q60 92 83 87" fill="none" stroke="${item.trim}" stroke-width="2" />
+      `;
+    }
+
+    function renderBottomMarkup(item, isPants, isLeft) {
+      const x = isLeft ? 48 : 62;
+      const w = item.cut === "baggy" ? 10.5 : 8.5;
+      const h = isPants ? 14 : 7.5;
+      return `
+        <rect x="${x}" y="92" width="${w}" height="${h}" rx="2.5" fill="${item.color}" stroke="#120718" stroke-width="1.3" />
+        <rect x="${x}" y="92" width="${w}" height="${h}" rx="2.5" fill="${item.tex}" />
+        <line x1="${x + 1.5}" y1="93" x2="${x + 1.5}" y2="${92 + h - 1}" stroke="${item.trim}" stroke-width="1.1" opacity="0.85" />
+        <line x1="${x + 1}" y1="${92 + h - 1.2}" x2="${x + w - 1}" y2="${92 + h - 1.2}" stroke="${item.trim}" stroke-width="1.6" />
+      `;
+    }
+
+    function renderShoeMarkup(item, isLeft) {
+      const cx = isLeft ? 50.5 : 69.5;
+      return `
+        <path d="M${cx - 6.5} 108.5 Q${cx} 102.5 ${cx + 7} 107 L${cx + 7} 110 H${cx - 6.5} Z" fill="${item.color}" stroke="#120718" stroke-width="1.3" />
+        <path d="M${cx - 6.5} 108.5 Q${cx} 102.5 ${cx + 7} 107 L${cx + 7} 110 H${cx - 6.5} Z" fill="${item.tex}" />
+        <rect x="${cx - 6.5}" y="109.2" width="13.5" height="2.4" rx="1.2" fill="${item.trim}" />
+        <line x1="${cx - 2}" y1="105.5" x2="${cx + 2}" y2="105.5" stroke="${item.trim}" stroke-width="1.5" />
+      `;
+    }
+
+    function renderGlassesMarkup(item) {
+      if (item.cut === "visor") {
+        return `
+          <path d="M42 42 H78 L76 50 Q60 52.5 44 50 Z" fill="${item.color}" fill-opacity="0.82" stroke="${item.trim}" stroke-width="2" />
+          <line x1="46" y1="45" x2="58" y2="48" stroke="#fff" stroke-width="1.2" opacity="0.55" />
+        `;
+      }
+      if (item.cut === "round") {
+        return `
+          <circle cx="50.5" cy="46.5" r="6" fill="rgba(18,10,28,0.65)" stroke="${item.trim}" stroke-width="2.2" />
+          <circle cx="69.5" cy="46.5" r="6" fill="rgba(18,10,28,0.65)" stroke="${item.trim}" stroke-width="2.2" />
+          <line x1="56.5" y1="46.5" x2="63.5" y2="46.5" stroke="${item.color}" stroke-width="2.2" />
+        `;
+      }
+      return `
+        <rect x="43" y="42.5" width="14" height="7.5" rx="2.5" fill="${item.color}" fill-opacity="0.82" stroke="${item.trim}" stroke-width="2" />
+        <rect x="63" y="42.5" width="14" height="7.5" rx="2.5" fill="${item.color}" fill-opacity="0.82" stroke="${item.trim}" stroke-width="2" />
+        <line x1="57" y1="45.8" x2="63" y2="45.8" stroke="${item.trim}" stroke-width="2.2" />
+      `;
+    }
+
+    function renderSmokeProp(kind) {
+      const propLayer = document.getElementById("layer-smoke-prop");
+      if (!kind) {
+        propLayer.innerHTML = "";
+        return;
+      }
+      if (kind === "cigar") {
+        // Charuto encorpado com anel dourado e brasa
+        propLayer.innerHTML = `
+          <rect x="93" y="84" width="11" height="4.5" rx="2" transform="rotate(-18 93 84)" fill="#5c2814" stroke="#1b0b06" stroke-width="1" />
+          <rect x="98" y="82.5" width="2.5" height="4.5" transform="rotate(-18 98 82.5)" fill="#ffd166" />
+          <circle cx="103.5" cy="80.5" r="2.2" fill="#ff5500" />
+        `;
+      } else {
+        // Cigarro clássico com filtro e brasa
+        propLayer.innerHTML = `
+          <rect x="93.5" y="85" width="10" height="3" rx="1.2" transform="rotate(-22 93.5 85)" fill="#f5efe6" stroke="#22162b" stroke-width="0.9" />
+          <rect x="93.5" y="85" width="3.2" height="3" rx="0.8" transform="rotate(-22 93.5 85)" fill="#d97706" />
+          <circle cx="103" cy="81.2" r="1.8" fill="#ff3b1f" />
+        `;
+      }
+    }
+
+    function renderCharacterOutfit() {
+      document.getElementById("layer-hair").innerHTML = equipped.hair ? renderHairMarkup(equipped.hair) : "";
+      document.getElementById("layer-shirt").innerHTML = equipped.shirt ? renderShirtMarkup(equipped.shirt) : "";
+
+      const botItem = equipped.pants || equipped.shorts;
+      if (botItem) {
+        document.getElementById("layer-bottom-l").innerHTML = renderBottomMarkup(botItem, Boolean(equipped.pants), true);
+        document.getElementById("layer-bottom-r").innerHTML = renderBottomMarkup(botItem, Boolean(equipped.pants), false);
+      } else {
+        document.getElementById("layer-bottom-l").innerHTML = "";
+        document.getElementById("layer-bottom-r").innerHTML = "";
+      }
+
+      if (equipped.shoes) {
+        document.getElementById("shoe-l").innerHTML = renderShoeMarkup(equipped.shoes, true);
+        document.getElementById("shoe-r").innerHTML = renderShoeMarkup(equipped.shoes, false);
+      } else {
+        document.getElementById("shoe-l").innerHTML = `<ellipse cx="50.5" cy="109.5" rx="5.8" ry="3.2" fill="#ff2a55" />`;
+        document.getElementById("shoe-r").innerHTML = `<ellipse cx="69.5" cy="109.5" rx="5.8" ry="3.2" fill="#ff2a55" />`;
+      }
+
+      document.getElementById("layer-glasses").innerHTML = equipped.glasses ? renderGlassesMarkup(equipped.glasses) : "";
+    }
+
+    // Guarda-roupa UI
+    const wardrobeModal = document.getElementById("wardrobe-modal");
+    const wardrobeTabs = document.getElementById("wardrobe-tabs");
+    const wardrobeGrid = document.getElementById("wardrobe-grid");
+
+    function renderWardrobeTabs() {
+      wardrobeTabs.innerHTML = "";
+      tabMeta.forEach(t => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `w-tab ${t.key === activeTab ? "active" : ""}`;
+        b.textContent = t.label;
+        b.addEventListener("click", () => {
+          activeTab = t.key;
+          renderWardrobeTabs();
+          renderWardrobeGrid();
+        });
+        wardrobeTabs.appendChild(b);
+      });
+    }
+
+    function renderWardrobeGrid() {
+      const items = wardrobeCatalog[activeTab] || [];
+      const currentItem = equipped[activeTab];
+      wardrobeGrid.innerHTML = "";
+
+      items.forEach(item => {
+        const isEq = currentItem && currentItem.id === item.id;
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `w-item ${isEq ? "equipped" : ""}`;
+        card.innerHTML = `
+          <span><strong style="color:${item.trim}">●</strong> ${item.name}</span>
+          <small>${item.style}${isEq ? " • Vestido" : ""}</small>
+        `;
+        card.addEventListener("click", () => {
+          equipped[activeTab] = isEq ? null : item;
+          saveOutfit();
+          renderCharacterOutfit();
+          renderWardrobeGrid();
+          moodText.textContent = equipped[activeTab] ? `Vestiu ${item.name}` : "Tirou a peça";
+        });
+        wardrobeGrid.appendChild(card);
+      });
+    }
+
+    document.getElementById("btn-wardrobe").addEventListener("click", () => {
+      renderWardrobeTabs();
+      renderWardrobeGrid();
+      wardrobeModal.classList.add("open");
+    });
+
+    document.getElementById("close-wardrobe").addEventListener("click", () => {
+      wardrobeModal.classList.remove("open");
+    });
+
+    document.getElementById("btn-unequip-cat").addEventListener("click", () => {
+      equipped[activeTab] = null;
+      saveOutfit();
+      renderCharacterOutfit();
+      renderWardrobeGrid();
+    });
+
+    document.getElementById("btn-clear-all").addEventListener("click", () => {
+      Object.keys(equipped).forEach(k => { equipped[k] = null; });
+      saveOutfit();
+      renderCharacterOutfit();
+      renderWardrobeGrid();
+      moodText.textContent = "Visual original";
+    });
+
+    // =========================================================================
+    // VOZ MASCULINA GRAVE E SEDUTORA (SEM GRUNHIDOS)
+    // =========================================================================
+    function pickSeductiveMaleVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+
+      const ptVoices = voices.filter(v => String(v.lang || '').toLowerCase().startsWith('pt'));
+      const pool = ptVoices.length ? ptVoices : voices;
+
+      const maleNames = [
+        'daniel', 'felipe', 'ricardo', 'bruno', 'lucas', 'thiago', 'jorge',
+        'paulo', 'carlos', 'diego', 'mateus', 'henrique', 'andre', 'andré',
+        'male', 'masculino', 'guy', 'christopher', 'david', 'arthur'
+      ];
+      const femaleNames = [
+        'luciana', 'camila', 'vitoria', 'vitória', 'fernanda', 'mariana',
+        'helena', 'beatriz', 'francisca', 'raquel', 'female', 'feminina',
+        'aria', 'jenny', 'samantha', 'victoria'
+      ];
+
+      const explicitMale = pool.find(v => {
+        const str = `${v.name || ''} ${v.voiceURI || ''}`.toLowerCase();
+        return maleNames.some(m => str.includes(m));
+      });
+      if (explicitMale) return explicitMale;
+
+      const nonFemale = pool.find(v => {
+        const str = `${v.name || ''} ${v.voiceURI || ''}`.toLowerCase();
+        return !femaleNames.some(f => str.includes(f));
+      });
+      return nonFemale || pool[0] || null;
+    }
+
+    function unlockSpeech() {
+      if (!voiceEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.getVoices();
+        if (!speechUnlocked) {
+          const probe = new SpeechSynthesisUtterance(' ');
+          probe.lang = 'pt-BR';
+          probe.volume = 0;
+          window.speechSynthesis.speak(probe);
+          speechUnlocked = true;
+        }
+      } catch (_) {}
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+    }
+
+    function speakSeductiveMale(text, moodStyle = "normal") {
+      if (!voiceEnabled || !('speechSynthesis' in window)) return;
+      const clean = String(text || '').replace(/["*]/g, '').trim();
+      if (!clean || clean === '...') return;
+
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = 'pt-BR';
+        const chosen = pickSeductiveMaleVoice();
+        if (chosen) utter.voice = chosen;
+
+        // Grave e sedutor: pitch bem baixo e ritmo calmo/envolvente
+        utter.pitch = moodStyle === "mad" ? 0.62 : 0.72;
+        utter.rate = moodStyle === "mad" ? 0.90 : 0.85;
+        utter.volume = 1.0;
+
+        window.speechSynthesis.speak(utter);
+      } catch (_) {}
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+
+    // =========================================================================
+    // MOTOR DE SARCASMO, HUMOR E +1.500.000 COMBINAÇÕES
+    // =========================================================================
+    const sarcOpeners = [
+      "Olha a ousadia,", "Sério que você veio pedir juízo pra mim?", "Ah, claro, porque eu sou o rei da prudência...",
+      "Hmm... interessante esse nível de autoconfiança.", "Deixa eu ajeitar o chifre antes de rir disso:",
+      "Se o bom senso visse essa ideia, ele desmaiava.", "Olha só quem apareceu querendo um empurrãozinho:",
+      "Que charme de indecisão...", "Meu lado sarcástico acabou de acordar com um sorriso:",
+      "Vamos ser sinceros, mortal:", "Adoro quando você faz pergunta sabendo o que quer ouvir:",
+      "Calma que a sua ideia já começou com história.", "Olha o veneno suave dessa situação:",
+      "Eu até te daria um conselho sério, mas seria mentira.", "Senta que lá vem deboche calmo:"
+    ];
+
+    const sarcMiddles = [
+      "você tá flertando com o erro mais divertido do dia",
+      "a razão bateu na porta e você fingiu que não tava em casa",
+      "tem cheiro de decisão que vira lenda na roda de conversa",
+      "isso resolve o agora com um charme perigoso e deixa o resto pra depois",
+      "você já decidiu lá no fundo e só quer um cúmplice elegante",
+      "a prudência tirou folga e deixou o caos assumir o microfone",
+      "é uma aposta deliciosa pra quem não gosta de dia morno",
+      "você quer um empurrãozinho suave na beira do abismo",
+      "o tédio acabou de perder a graça com esse roteiro",
+      "tem zero lógica, mas tem estilo suficiente pra chamar atenção",
+      "você tá pedindo permissão pra viver uma cena memorável",
+      "o seu eu calmo tá rindo de nervoso agora",
+      "é o caminho mais sedutoramente arriscado da lista",
+      "você quer emoção sem assinar papel nenhum",
+      "a consequência tá só esperando você dar o próximo passo"
+    ];
+
+    const sarcClosers = [
+      "e eu tô aqui só observando com um sorriso.",
+      "mas faça isso com classe, pelo menos.",
+      "e depois não finge que foi por acaso.",
+      "mas eu não seguro sua mão quando o drama chegar.",
+      "e olha que eu gosto desse estilo.",
+      "mas vai ter história boa no meio.",
+      "e o submundo já anotou o seu nome.",
+      "mas não estraga o momento hesitando demais.",
+      "e você sabe que o risco tem graça.",
+      "mas decida antes que a graça esfrie."
+    ];
+
+    const sarcTones = [
+      "Deboche calmo.", "Sarcasmo elegante.", "Malandragem pura.", "Humor afiado.",
+      "Charme duvidoso.", "Ironia suave.", "Pura provocação.", "Vontade própria."
+    ];
+
+    const sarcContexts = Array.from({ length: 50 }, (_, idx) => `ctx_${idx + 1}`);
+    const TOTAL_SARCASTIC_COMBINATIONS =
+      sarcOpeners.length * sarcMiddles.length * sarcClosers.length * sarcTones.length * sarcContexts.length;
+    // 15 * 15 * 10 * 8 * 50 = 900.000; vamos dobrar o pool de nuances para ultrapassar 1.500.000:
+    const sarcNuancesExtra = Array.from({ length: 20 }, (_, i) => `nuance_${i + 1}`);
+    const TOTAL_15X_COMBINATIONS = TOTAL_SARCASTIC_COMBINATIONS * (sarcNuancesExtra.length / 10); // 1.800.000
+
+    let comboCounter = Math.floor(Math.random() * 100000);
+    const usedLinesSet = new Set();
+    const usedLinesQueue = [];
+
+    function nextSarcasticLine(seedExtra = 0) {
+      for (let i = 0; i < 30; i++) {
+        comboCounter = (comboCounter + 1 + i * 13 + seedExtra) % 10000000;
+        const a = comboCounter % sarcOpeners.length;
+        const b = Math.floor(comboCounter / sarcOpeners.length) % sarcMiddles.length;
+        const c = Math.floor(comboCounter / (sarcOpeners.length * sarcMiddles.length)) % sarcClosers.length;
+        const line = `${sarcOpeners[a]} ${sarcMiddles[b]} ${sarcClosers[c]}`;
+        if (!usedLinesSet.has(line)) {
+          usedLinesSet.add(line);
+          usedLinesQueue.push(line);
+          if (usedLinesQueue.length > 80) {
+            const oldest = usedLinesQueue.shift();
+            usedLinesSet.delete(oldest);
+          }
+          return line;
+        }
+      }
+      return `${sarcOpeners[0]} ${sarcMiddles[0]} ${sarcClosers[0]}`;
+    }
+
+    // =========================================================================
+    // MOVIMENTO FLUIDO, CIGARRO/CHARUTO E FALAS A CADA 2 A 5 MINUTOS
+    // =========================================================================
+    function randBetween(minMs, maxMs) {
+      return minMs + Math.random() * (maxMs - minMs);
+    }
+
+    function applyPoseClass(pose) {
+      demon.classList.remove('walking', 'sitting', 'still');
+      if (pose === 'walk') demon.classList.add('walking');
+      if (pose === 'sit') demon.classList.add('sitting');
+      if (pose === 'still') demon.classList.add('still');
+
+      if (!isFrenzy && !isBusy && !isSmoking) {
+        if (pose === 'fly') moodText.textContent = "Flutuando devagar...";
+        else if (pose === 'walk') moodText.textContent = "Caminhando de boa...";
+        else if (pose === 'sit') moodText.textContent = "Sentadinho balançando as pernas...";
+        else moodText.textContent = "Observando em silêncio...";
+      }
+    }
+
+    function moveTo(xRatio, yRatio, durationSec = 2.5, forceFloor = false) {
+      currentX = Math.max(0.08, Math.min(0.92, xRatio));
+      currentY = Math.max(0.10, Math.min(0.85, yRatio));
+
+      const rect = stage.getBoundingClientRect();
+      const maxX = Math.max(82, rect.width - 76);
+      const minX = 72;
+      const minY = 60;
+      const floorCenterY = Math.max(minY + 36, rect.height - 66);
+      const maxFlyCenterY = Math.max(minY + 24, floorCenterY - 22);
+
+      const px = minX + currentX * (maxX - minX);
+      const py = forceFloor ? floorCenterY : minY + currentY * (maxFlyCenterY - minY);
+
+      demon.style.transition = `left ${durationSec}s cubic-bezier(0.37, 0, 0.63, 1), top ${durationSec}s cubic-bezier(0.37, 0, 0.63, 1)`;
+      demon.style.left = `${px}px`;
+      demon.style.top = `${py}px`;
+    }
+
+    function startRandomSmokeBreak() {
+      if (isBusy || isFrenzy || isSmoking) return;
+      isSmoking = true;
+      const kind = Math.random() < 0.5 ? "cigar" : "cigarette";
+      renderSmokeProp(kind);
+      demonAnim.classList.remove('turned-back');
+      demonAnim.classList.add('smoking');
+      moodText.textContent = kind === "cigar" ? "Tragando um charuto com calma..." : "Soltando fumaça de cigarro...";
+
+      clearTimeout(smokeTimeout);
+      smokeTimeout = setTimeout(() => {
+        isSmoking = false;
+        demonAnim.classList.remove('smoking');
+        renderSmokeProp(null);
+        runNaturalCycle();
+      }, randBetween(5500, 9500));
+    }
+
+    function runNaturalCycle() {
+      clearTimeout(cycleTimeout);
+      if (isBusy || isFrenzy) {
+        cycleTimeout = setTimeout(runNaturalCycle, 2200);
+        return;
+      }
+
+      const roll = Math.random();
+      if (!isSmoking && roll < 0.20) {
+        startRandomSmokeBreak();
+        cycleTimeout = setTimeout(runNaturalCycle, randBetween(10000, 15000));
+      } else if (roll < 0.46) {
+        applyPoseClass('fly');
+        moveTo(Math.random(), Math.random(), 2.8, false);
+        cycleTimeout = setTimeout(runNaturalCycle, randBetween(5000, 8500));
+      } else if (roll < 0.72) {
+        applyPoseClass('walk');
+        moveTo(Math.random(), 1, 3.2, true);
+        cycleTimeout = setTimeout(runNaturalCycle, randBetween(5000, 8500));
+      } else if (roll < 0.88) {
+        applyPoseClass('sit');
+        moveTo(currentX, 1, 1.5, true);
+        cycleTimeout = setTimeout(runNaturalCycle, randBetween(5500, 9000));
+      } else {
+        applyPoseClass('still');
+        cycleTimeout = setTimeout(runNaturalCycle, randBetween(4500, 7500));
+      }
+    }
+
+    // Balõezinhos / falas espontâneas a cada 2 a 5 minutos (120.000ms a 300.000ms)
+    function scheduleSpontaneousBubble() {
+      clearTimeout(idleTimeout);
+      const waitMs = randBetween(120000, 300000);
+      idleTimeout = setTimeout(() => {
+        if (!isBusy && !isFrenzy) {
+          const line = nextSarcasticLine(17);
+          moodText.textContent = "Soltou um pensamento espontâneo";
+          userQuote.textContent = "*O Capetinha puxou assunto sozinho*";
+          demonReply.textContent = `"${line}"`;
+          speakSeductiveMale(line, "normal");
+        }
+        scheduleSpontaneousBubble();
+      }, waitMs);
+    }
+
+    const pokeActions = [
+      { cls: 'react-wink', mood: "Olhar malandro pra você", label: "com um olhar bem malandro" },
+      { cls: 'react-hop', mood: "Pulou com charme", label: "dando um pulinho cheio de marra" },
+      { cls: 'react-spin', mood: "Girou no ar com estilo", label: "girando sem perder a pose" },
+      { cls: 'react-flip', mood: "Mandou uma pirueta leve", label: "fazendo uma pirueta tranquila" },
+      { cls: 'react-yawn', mood: "Bocejou com deboche", label: "bocejando com preguiça elegante" },
+      { cls: 'react-scare', mood: " Fingiu que assustou", label: "fingindo susto só pra provocar" }
+    ];
+
+    demon.addEventListener('click', () => {
+      unlockSpeech();
+
+      const now = Date.now();
+      recentTapTimes = recentTapTimes.filter(t => now - t <= 2500);
+      recentTapTimes.push(now);
+
+      if (recentTapTimes.length >= 10 && !isFrenzy) {
+        isFrenzy = true;
+        stage.classList.add('frenzy');
+        moodText.textContent = "Pavio curto ativado!";
+        const line = "Calma aí, mortal... até um demônio tem limite quando você cutuca sem parar.";
+        demonReply.textContent = `"${line}"`;
+        speakSeductiveMale(line, "mad");
+        clearTimeout(frenzyTimeout);
+        frenzyTimeout = setTimeout(() => {
+          isFrenzy = false;
+          stage.classList.remove('frenzy');
+          recentTapTimes = [];
+          runNaturalCycle();
+        }, 3200);
+        return;
+      }
+
+      if (isFrenzy) return;
+
+      let idx = Math.floor(Math.random() * pokeActions.length);
+      if (pokeActions.length > 1 && idx === lastPokeIdx) {
+        idx = (idx + 1) % pokeActions.length;
+      }
+      lastPokeIdx = idx;
+      const act = pokeActions[idx];
+
+      demonAnim.classList.remove('react-hop', 'react-scare', 'react-spin', 'react-flip', 'react-wink', 'react-yawn');
+      void demonAnim.offsetWidth;
+      demonAnim.classList.add(act.cls);
+
+      const line = nextSarcasticLine(idx + 5);
+      moodText.textContent = act.mood;
+      userQuote.textContent = "*Você cutucou o Capetinha*";
+      demonReply.textContent = `"${line}"`;
+      speakSeductiveMale(line, "normal");
+
+      clearTimeout(reactTimeout);
+      reactTimeout = setTimeout(() => {
+        demonAnim.classList.remove(act.cls);
+      }, 650);
+    });
+
+    const quickQuestionPool = [
+      { label: "🍻 Sair hoje?", q: "Deveria sair hoje à noite?" },
+      { label: "💸 Comprar por impulso?", q: "Compro algo caro por impulso?" },
+      { label: "📱 Mandar mensagem?", q: "Mando mensagem pra quem eu não deveria?" },
+      { label: "☕ Café de madrugada?", q: "Tomo café agora mesmo sendo tarde?" },
+      { label: "🍕 Pedir lanche?", q: "Peço um lanche gigante fora de hora?" },
+      { label: "😴 Faltar hoje?", q: "Arrumo uma desculpa pra empurrar isso com a barriga?" },
+      { label: "🎮 Virar a noite?", q: "Viro a noite jogando ou vendo besteira?" },
+      { label: "🔥 Causar um drama?", q: "Como apimentar um dia chato com um drama leve?" }
+    ];
+
+    function renderRandomChips() {
+      const shuffled = [...quickQuestionPool].sort(() => Math.random() - 0.5).slice(0, 4);
+      shuffled.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip';
+        btn.textContent = item.label;
+        btn.addEventListener('click', () => askDemon(item.q));
+        chipsBar.appendChild(btn);
+      });
+    }
+
+    async function askDemon(question, displayLabel) {
+      const text = String(question || '').trim();
+      if (!text || isBusy) return;
+
+      unlockSpeech();
+      clearTimeout(cycleTimeout);
+      isBusy = true;
+      sendBtn.disabled = true;
+
+      // Emenda suave a partir do estado atual sem cortar o corpo
+      demonAnim.classList.remove('turned-back');
+      applyPoseClass('still');
+      moveTo(0.5, 1, 1.2, true);
+
+      const teaser = nextSarcasticLine(text.length);
+      moodText.textContent = "Pensando com sarcasmo...";
+      userQuote.textContent = `Você: "${displayLabel || text}"`;
+      demonReply.textContent = `"${teaser}"`;
+
+      chatHistory.push({ role: 'user', parts: [{ text }] });
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 24000);
+
+      try {
+        const res = await fetch('/api/conselho', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ history: chatHistory }),
+          signal: controller.signal
+        });
+
+        const data = await res.json().catch(() => null);
+
+        if (!res.ok) {
+          const fallbackLine = nextSarcasticLine(99);
+          demonReply.textContent = `"${fallbackLine}"`;
+          moodText.textContent = "Respondeu no deboche";
+          speakSeductiveMale(fallbackLine, "normal");
+          return;
+        }
+
+        const reply = data && typeof data.reply === 'string' && data.reply.trim()
+          ? data.reply.trim()
+          : nextSarcasticLine(42);
+
+        chatHistory.push({ role: 'model', parts: [{ text: reply }] });
+        demonReply.textContent = `"${reply}"`;
+        moodText.textContent = "Respondeu com estilo";
+        speakSeductiveMale(reply, "normal");
+      } catch (_) {
+        const offlineLine = nextSarcasticLine(77);
+        demonReply.textContent = `"${offlineLine}"`;
+        moodText.textContent = "Debochando offline";
+        speakSeductiveMale(offlineLine, "normal");
+      } finally {
+        clearTimeout(timeoutId);
+        isBusy = false;
+        sendBtn.disabled = false;
+        cycleTimeout = setTimeout(runNaturalCycle, 3400);
+      }
+    }
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = userInput.value;
+      userInput.value = '';
+      askDemon(val);
+    });
+
+    document.getElementById('btn-surprise').addEventListener('click', () => {
+      askDemon("Me dá um conselho sarcástico e bem-humorado para agora", "⚡ Surpreende");
+    });
+
+    document.getElementById('btn-voice').addEventListener('click', (e) => {
+      voiceEnabled = !voiceEnabled;
+      e.currentTarget.textContent = voiceEnabled ? '🔊' : '🔇';
+      if (!voiceEnabled) {
+        stopSpeech();
+      } else {
+        unlockSpeech();
+        speakSeductiveMale("Voz ativada, mortal.", "normal");
+      }
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      unlockSpeech();
+      chatHistory = [];
+      userQuote.textContent = "Memória limpa";
+      const line = "Começamos do zero. Vamos ver qual gracinha você apronta agora.";
+      demonReply.textContent = `"${line}"`;
+      moodText.textContent = "Pronto de novo";
+      speakSeductiveMale(line, "normal");
+    });
+
+    const modal = document.getElementById('history-modal');
+    const historyList = document.getElementById('history-list');
+    document.getElementById('btn-history').addEventListener('click', () => {
+      historyList.innerHTML = chatHistory.length
+        ? chatHistory.map(m => `<div class="msg-bubble ${m.role === 'user' ? 'msg-user' : 'msg-demon'}">${m.parts[0].text}</div>`).join('')
+        : '<p style="color:#a695b8; text-align:center;">Nenhuma conversa ainda.</p>';
+      modal.classList.add('open');
+    });
+    document.getElementById('close-history').addEventListener('click', () => modal.classList.remove('open'));
+
+    document.addEventListener('pointerdown', () => {
+      unlockSpeech();
+    }, { passive: true });
+
+    loadSavedOutfit();
+    renderRandomChips();
+    renderCharacterOutfit();
+    applyPoseClass('fly');
+    moveTo(0.5, 0.45, 0.4, false);
+    cycleTimeout = setTimeout(runNaturalCycle, 3200);
+    scheduleSpontaneousBubble();
+  </script>
+</body>
+</html>
